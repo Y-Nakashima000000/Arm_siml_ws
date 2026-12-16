@@ -1,0 +1,7 @@
+# demo_gazebo.launch.py が使う関節ごとの最大駆動トルク [N·m]
+base_link_to_c_1: 10.5
+c_1_to_c_2: 8.4
+c_2_to_c_3: 8.4
+c_3_to_c_4: 1.2
+c_4_to_c_5: 1.2
+c_5_to_c_hand: 1.2

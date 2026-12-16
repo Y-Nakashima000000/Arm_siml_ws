@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>new_arm_description</name>
+  <version>0.0.1</version>
+  <description>Robot arm description package</description>
+
+  <maintainer email="you@example.com">yuichiro</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <build_depend>urdf</build_depend>
+  <build_depend>xacro</build_depend>
+  
+  <exec_depend>urdf</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+  	
+
+</package>
+

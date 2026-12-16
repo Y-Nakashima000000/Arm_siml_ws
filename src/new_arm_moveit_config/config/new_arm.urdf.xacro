@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="new_arm">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import new_arm urdf file -->
+    <xacro:include filename="$(find new_arm_description)/urdf/new_arm.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="new_arm.ros2_control.xacro" />
+
+    <link name="world"/>
+      <joint name="base_to_world" type="fixed">
+      <parent link="world"/>
+      <child link="base_link"/>
+    </joint>
+
+    <!--クーロン摩擦係数の設定-->
+    <gazebo reference="c_1">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <gazebo reference="c_2">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <gazebo reference="c_3">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <gazebo reference="c_4">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <gazebo reference="c_5">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <gazebo reference="c_hand">
+      <mu1 value="0.5" />
+      <mu2 value="0.5" />
+    </gazebo>
+
+    <xacro:new_arm_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <gazebo>
+  	<plugin filename="gz_ros2_control-system"
+          name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    	<parameters>/home/yuichiro/ws_moveit/install/new_arm_moveit_config/share/new_arm_moveit_config/config/ros2_controllers.yaml</parameters>
+  	</plugin>
+    </gazebo>
+
+</robot>

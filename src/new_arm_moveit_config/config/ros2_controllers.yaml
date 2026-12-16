@@ -1,0 +1,30 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    new_arm:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+new_arm:
+  ros__parameters:
+    joints:
+      - base_link_to_c_1
+      - c_1_to_c_2
+      - c_2_to_c_3
+      - c_3_to_c_4
+      - c_4_to_c_5
+      - c_5_to_c_hand
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+      
+    allow_partial_joints_goal: true
+    open_loop_control: true
+    interpolate_from_desired_state: true

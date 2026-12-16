@@ -1,0 +1,20 @@
+# demo_gazebo.launch.py が使う関節ごとの摩擦
+# friction はクーロン摩擦トルク [N·m]、damping は粘性抵抗係数 [N·m·s/rad]
+base_link_to_c_1:
+  friction: 0.0
+  damping: 0.1
+c_1_to_c_2:
+  friction: 0.0
+  damping: 0.1
+c_2_to_c_3:
+  friction: 0.0
+  damping: 0.1
+c_3_to_c_4:
+  friction: 0.0
+  damping: 0.1
+c_4_to_c_5:
+  friction: 0.0
+  damping: 0.1
+c_5_to_c_hand:
+  friction: 0.0
+  damping: 0.1

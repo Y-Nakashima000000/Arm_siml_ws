@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urdf_part>
+    <material name="#FFFFFF">
+        <color rgba="1.000000 1.000000 1.000000 1.0" />
+    </material>
+    <link name="c_hand">
+        <visual>
+            <origin xyz="-0.075848 0.001406 0.012732" rpy="0 0 0"/>
+            <material name="#FFFFFF" />
+        </visual>
+        <inertial>
+            <origin xyz="-0.075848 0.001406 0.012732"/>
+            <mass value="0.000481952563"/>
+            <volume value="0.000481952563"/>
+            <inertia ixx="0.00026919" ixy="0.00000687" ixz="-0.00001025" iyy="0.00064734" iyz="0.00000796" izz="0.00067787"/>
+        </inertial>
+        <center_of_mass>-0.075848 0.001406 0.012732</center_of_mass>
+    </link>
+    <joint>
+        <axis xyz="1 0 0" />
+    </joint>
+</urdf_part>

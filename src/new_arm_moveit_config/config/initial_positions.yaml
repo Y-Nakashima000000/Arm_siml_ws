@@ -1,0 +1,9 @@
+# Default initial positions for new_arm's ros2_control fake system
+
+initial_positions:
+  base_link_to_c_1: 0
+  c_1_to_c_2: 0
+  c_2_to_c_3: 0
+  c_3_to_c_4: 0
+  c_4_to_c_5: 0
+  c_5_to_c_hand: 0

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urdf_part>
+    <material name="#FFFFFF">
+        <color rgba="1.000000 1.000000 1.000000 1.0" />
+    </material>
+    <link name="c_4">
+        <visual>
+            <origin xyz="-0.025972 0.000288 -0.000005" rpy="0 0 0"/>
+            <material name="#FFFFFF" />
+        </visual>
+        <inertial>
+            <origin xyz="-0.025972 0.000288 -0.000005"/>
+            <mass value="0.000046942850"/>
+            <volume value="0.000046942850"/>
+            <inertia ixx="0.00000556" ixy="0.00000003" ixz="-0.00000000" iyy="0.00000878" iyz="0.00000000" izz="0.00001015"/>
+        </inertial>
+        <center_of_mass>-0.025972 0.000288 -0.000005</center_of_mass>
+    </link>
+    <point name="point1" type="fixed">
+        <point_xyz>-0.040500 -0.019000 0.000000</point_xyz>
+    </point>
+    <joint>
+        <axis xyz="1 0 0" />
+    </joint>
+</urdf_part>

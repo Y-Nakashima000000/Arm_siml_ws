@@ -1,0 +1,23 @@
+# demo_gazebo.launch.py が使うリンクごとの設定
+# mass は kg、com_xyz はリンク座標系での重心 [x, y, z] を m で指定
+base_link:
+  mass: 0.0001
+  com_xyz: [0.0, 0.0, 0.0]
+c_1:
+  mass: 0.0715
+  com_xyz: [0.0, 0.0, 0.0]
+c_2:
+  mass: 0.01
+  com_xyz: [0.0, 0.0, 0.0]
+c_3:
+  mass: 0.0411
+  com_xyz: [0.0, 0.0, 0.0]
+c_4:
+  mass: 0.0047
+  com_xyz: [0.0, 0.0, 0.0]
+c_5:
+  mass: 0.0019
+  com_xyz: [0.0, 0.0, 0.0]
+c_hand:
+  mass: 0.0482
+  com_xyz: [0.0, 0.0, 0.0]
