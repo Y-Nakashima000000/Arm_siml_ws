@@ -52,7 +52,7 @@
 #include <rclcpp/subscription.hpp>
 #include <rclcpp/time.hpp>
 #include <rclcpp/utilities.hpp>
-//#include <map>
+#include <map>
 #include <thread>
 
 // We'll just set up parameters here
@@ -110,7 +110,7 @@ bool convertJoyToCmd(const std::vector<float>& axes, const std::vector<int>& but
 {
   // Give joint jogging priority because it is only buttons
   // If any joint jog command is requested, we are only publishing joint commands
-  
+
   if (buttons[DPAD_LEFT] || buttons[DPAD_RIGHT] ||
     buttons[DPAD_UP] || buttons[DPAD_DOWN])
   {
@@ -119,9 +119,9 @@ bool convertJoyToCmd(const std::vector<float>& axes, const std::vector<int>& but
     double dpad_y = buttons[DPAD_UP] - buttons[DPAD_DOWN];
 
     joint->joint_names.push_back("base_link_to_c_1");
-    joint->velocities.push_back(-1 * dpad_x);
+    joint->velocities.push_back(-1.0 * dpad_x);
     joint->joint_names.push_back("c_1_to_c_2");
-    joint->velocities.push_back(-1 * dpad_y);
+    joint->velocities.push_back(-1.0 * dpad_y);
 
     // Map the diamond to the distal joints
     /*
@@ -137,11 +137,14 @@ bool convertJoyToCmd(const std::vector<float>& axes, const std::vector<int>& but
     joint->joint_names.push_back("c_2_to_c_3");
     joint->velocities.push_back(0.5 * axes[LEFT_STICK_Y]);
     joint->joint_names.push_back("c_3_to_c_4");
-    joint->velocities.push_back(0.5 * axes[LEFT_STICK_X]);
+    joint->velocities.push_back(0.75 * axes[LEFT_STICK_X]);
     joint->joint_names.push_back("c_4_to_c_5");
-    joint->velocities.push_back(buttons[LEFT_BUMPER] - buttons[RIGHT_BUMPER]);
+    joint->velocities.push_back(1.25*(buttons[LEFT_BUMPER] - buttons[RIGHT_BUMPER]));
+    joint->joint_names.push_back("c_5_to_c_hand");
+    joint->velocities.push_back(-1.5 * ((axes[LEFT_TRIGGER] - AXIS_DEFAULTS.at(LEFT_TRIGGER)) - (axes[RIGHT_TRIGGER] - AXIS_DEFAULTS.at(RIGHT_TRIGGER))));
     return false;
   }
+
   /*
   // The bread and butter: map buttons to twist commands
   twist->twist.linear.z = 0.5 * axes[RIGHT_STICK_Y];
@@ -227,7 +230,7 @@ public:
       rclcpp::sleep_for(std::chrono::seconds(3));
       // Create collision object, in the way of servoing
       moveit_msgs::msg::CollisionObject collision_object;
-      collision_object.header.frame_id = "base_link";
+      collision_object.header.frame_id = "base_link_to_c_1";
       collision_object.id = "box";
 
       shape_msgs::msg::SolidPrimitive table_1;
@@ -278,7 +281,6 @@ public:
 
     // This call updates the frame for twist commands
     updateCmdFrame(frame_to_publish_, msg->buttons);
-
     // Convert the joystick message to Twist or JointJog and publish
     if (convertJoyToCmd(msg->axes, msg->buttons, twist_msg, joint_msg))
     {
@@ -302,7 +304,6 @@ private:
   rclcpp::Publisher<control_msgs::msg::JointJog>::SharedPtr joint_pub_;
   rclcpp::Publisher<moveit_msgs::msg::PlanningScene>::SharedPtr collision_pub_;
   rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr servo_start_client_;
-
   std::string frame_to_publish_;
 
   std::thread collision_pub_thread_;

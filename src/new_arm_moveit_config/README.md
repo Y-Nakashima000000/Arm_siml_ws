@@ -27,6 +27,19 @@ source /opt/ros/humble/setup.bash
 
 [config/new_arm.urdf.xacro](config/new_arm.urdf.xacro) の Gazebo プラグインは、`<parameters>` で `/home/yuichiro/ws_moveit/install/new_arm_moveit_config/share/new_arm_moveit_config/config/ros2_controllers.yaml` を参照しています。[このワークスペースの設定](config/ros2_controllers.yaml) を Gazebo に読ませるには、同タグの値を `$(find new_arm_moveit_config)/config/ros2_controllers.yaml` に変更します。Xacro が起動時に読み込んだパッケージの配置先に展開します。
 
+## PlotJuggler で関節角度を比較する
+
+Gazebo が起動したら、別の端末で次を実行します。
+
+```bash
+cd ~/Arm_siml_ws
+./plot_arm.sh
+```
+
+起動時の「Start Streaming?」で **Yes** を選び、トピック選択画面で `/new_arm/controller_state` が選択されていることを確認して **OK** を押します。
+
+**J1〜J6** の各タブに関節名が表示され、目標角度（青、`reference.positions`）と実測角度（橙、`feedback.positions`）を同じグラフ上で比較できます。単位は rad です。タブの順序は [コントローラーの関節設定](config/ros2_controllers.yaml) に対応します。
+
 ## 変更できる動特性パラメーター
 
 | 項目 | パラメーターと効果 | 設定場所・現在値 |
