@@ -297,6 +297,17 @@ def generate_launch_description():
         )
     )
 
+    #move_group
+    run_move_group = Node(
+        package="moveit_ros_move_group",
+        executable="move_group",
+        output="screen",
+        parameters=[
+            moveit_config.to_dict(),
+            {"use_sim_time": use_sim_time},
+        ],
+    )
+
     return LaunchDescription(
         [
             robot_state_publisher,
@@ -314,6 +325,8 @@ def generate_launch_description():
             load_jsb_event,
             load_arm_event,
             start_rviz_event,
+
+            run_move_group,
 
         ]
     )

@@ -4,9 +4,9 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 
 moveit_simple_controller_manager:
   controller_names:
-    - new_arm_controller
+    - new_arm
 
-  new_arm_controller:
+  new_arm:
     type: FollowJointTrajectory
     joints:
       - base_link_to_c_1

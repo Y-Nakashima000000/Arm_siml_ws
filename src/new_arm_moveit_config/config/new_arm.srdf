@@ -26,6 +26,15 @@
         <joint name="c_4_to_c_5" value="0"/>
         <joint name="c_5_to_c_hand" value="0"/>
     </group_state>
+    
+    <group_state name="Init" group="new_arm">
+        <joint name="base_link_to_c_1" value="0"/>
+        <joint name="c_1_to_c_2" value="-1"/>
+        <joint name="c_2_to_c_3" value="1"/>
+        <joint name="c_3_to_c_4" value="0"/>
+        <joint name="c_4_to_c_5" value="-1.57"/>
+        <joint name="c_5_to_c_hand" value="0"/>
+    </group_state>
     <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
     <end_effector name="hand" parent_link="base_link" group="new_arm"/>
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
