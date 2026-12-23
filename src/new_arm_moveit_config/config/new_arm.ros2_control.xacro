@@ -18,14 +18,14 @@
             <joint name="c_1_to_c_2">
                 <command_interface name="position"/>
                 <state_interface name="position">
-                  <param name="initial_value">0</param>
+                  <param name="initial_value">${initial_positions['c_1_to_c_2']}</param>
                 </state_interface>
                 <state_interface name="velocity"/>
             </joint>
             <joint name="c_2_to_c_3">
                 <command_interface name="position"/>
                 <state_interface name="position">
-                  <param name="initial_value">0.3</param>
+                  <param name="initial_value">${initial_positions['c_2_to_c_3']}</param>
                 </state_interface>
                 <state_interface name="velocity"/>
             </joint>

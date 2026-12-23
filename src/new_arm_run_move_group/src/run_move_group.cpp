@@ -1,6 +1,10 @@
 // MoveIt で指定した姿勢への軌道を計画・実行し、必要に応じて Servo の操作に戻す。
+#include <geometry_msgs/msg/pose.hpp>
 #include <moveit/move_group_interface/move_group_interface.h>
+#include <moveit/planning_scene_interface/planning_scene_interface.h>
+#include <moveit_msgs/msg/collision_object.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <shape_msgs/msg/solid_primitive.hpp>
 #include <std_srvs/srv/trigger.hpp>
 
 #include <chrono>
@@ -39,11 +43,49 @@ bool callServo(const rclcpp::Client<Trigger>::SharedPtr& client)
   return response->success;
 }
 
+bool addObstacle(const std::string& planning_frame)
+{
+  moveit_msgs::msg::CollisionObject box;
+  box.header.frame_id = planning_frame;
+  box.id = "box1";
+  box.operation = moveit_msgs::msg::CollisionObject::ADD;
+
+  shape_msgs::msg::SolidPrimitive shape;
+  shape.type = shape_msgs::msg::SolidPrimitive::BOX;
+  shape.dimensions = {0.1, 1.5, 0.5};
+
+  geometry_msgs::msg::Pose box_pose;
+  box_pose.orientation.w = 1.0;
+  box_pose.position.x = 0.48;
+  box_pose.position.z = 0.25;
+  box.primitives.push_back(shape);
+  box.primitive_poses.push_back(box_pose);
+
+  // move_group が箱を登録したことを確認してから計画する。
+  //applyCollisionObject() は、登録に成功したかどうかを返す。
+  moveit::planning_interface::PlanningSceneInterface planning_scene;
+  if (!planning_scene.applyCollisionObject(box)) {
+    RCLCPP_ERROR(LOGGER, "Could not add '%s' to the planning scene.", box.id.c_str());
+    return false;
+  }
+  RCLCPP_INFO(LOGGER, "Added '%s' to the planning scene in frame '%s'.",
+              box.id.c_str(), planning_frame.c_str());
+  return true;
+}
+
 // new_arm を現在の姿勢から SRDF の指定された名前付き姿勢へ移動させる。
 int moveToPose(const rclcpp::Node::SharedPtr& node, const std::string& pose)
 {
   moveit::planning_interface::MoveGroupInterface move_group(
       node, "new_arm", nullptr, rclcpp::Duration::from_seconds(10.0));
+
+  if (!addObstacle(move_group.getPlanningFrame())) {
+    return EXIT_FAILURE;
+  }
+  if (pose == "none" || pose.empty()) {
+    RCLCPP_INFO(LOGGER, "No target pose specified. Skipping motion.");
+    return EXIT_SUCCESS;
+  }
 
   // /joint_states から現在の関節状態を取得できるまで最大5秒待つ。
   if (!move_group.getCurrentState(5.0)) {
@@ -92,12 +134,6 @@ int main(int argc, char** argv)
   auto node = rclcpp::Node::make_shared("move_group_interface", node_options);
   std::string pose = "none";
   node->get_parameter("pose", pose);
-  if (pose == "none" || pose.empty()) {
-    RCLCPP_INFO(LOGGER, "No target pose specified. Skipping motion.");
-    rclcpp::shutdown();
-    return EXIT_SUCCESS;
-  }
-
   // manage_servo が true のときは、計画・実行の前後で Servo を一時停止・再開する。
   bool manage_servo = false;
   node->get_parameter("manage_servo", manage_servo);
@@ -111,7 +147,7 @@ int main(int argc, char** argv)
   rclcpp::Client<Trigger>::SharedPtr resume_servo;
   bool pause_requested = false;
   try {
-    if (manage_servo) {
+    if (manage_servo && pose != "none" && !pose.empty()) {
       // Servo を再始動し、軌道実行後の関節位置から保持位置を初期化する。
       resume_servo = node->create_client<Trigger>("/servo_node/start_servo");
       auto pause_servo = node->create_client<Trigger>("/servo_node/pause_servo");
@@ -151,14 +187,3 @@ int main(int argc, char** argv)
   spin_thread.join();
   return result;
 }
-
-// 処理の流れ
-// 1. ROS 2 ノードを作り、pose を読み込む。未指定・空文字・none なら移動せず終了する。
-//    姿勢が指定されていれば manage_servo を読み込んでコールバック処理を始める。
-// 2. manage_servo が true なら、Servo の一時停止と再開のサービスを確認する。
-//    一時停止に成功したら次へ進む。false の場合はそのまま次へ進む。
-// 3. moveToPose() で現在の関節状態を取得し、指定された名前付き姿勢を目標に軌道を計画する。
-// 4. 計画が成功し、軌道に点が含まれていれば、その軌道を execute() で実行する。
-// 5. Servo の一時停止を要求していれば、計画や実行に失敗した場合も再始動を試みる。
-//    再始動時の関節位置が、テレオペ再開時の保持位置になる。
-// 6. ROS 2 を停止し、別スレッドの終了を待ってから、結果を終了コードとして返す。

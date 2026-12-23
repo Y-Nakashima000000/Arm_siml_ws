@@ -49,7 +49,7 @@
     <gazebo>
   	<plugin filename="gz_ros2_control-system"
           name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-    	<parameters>/home/yuichiro/ws_moveit/install/new_arm_moveit_config/share/new_arm_moveit_config/config/ros2_controllers.yaml</parameters>
+    	<parameters>$(find new_arm_moveit_config)/config/ros2_controllers.yaml</parameters>
   	</plugin>
     </gazebo>
 

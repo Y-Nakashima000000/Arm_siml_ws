@@ -65,7 +65,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "pose",
             default_value="none",
-            description="Named target for new_arm. 'none' skips motion.",
+            description="Named target for new_arm. 'none' only registers the obstacle.",
         ),
         DeclareLaunchArgument(
             "manage_servo",

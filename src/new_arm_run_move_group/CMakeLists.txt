@@ -6,7 +6,9 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 find_package(ament_cmake REQUIRED)
+find_package(geometry_msgs REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(shape_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_msgs REQUIRED)
@@ -14,7 +16,9 @@ find_package(moveit_core REQUIRED)
 
 add_executable(${PROJECT_NAME} src/run_move_group.cpp)
 ament_target_dependencies(${PROJECT_NAME}
+  geometry_msgs
   rclcpp
+  shape_msgs
   std_srvs
   moveit_ros_planning_interface
   moveit_msgs

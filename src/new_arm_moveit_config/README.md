@@ -25,7 +25,7 @@ source /opt/ros/humble/setup.bash
 
 ### コントローラー設定ファイルの参照先
 
-[config/new_arm.urdf.xacro](config/new_arm.urdf.xacro) の Gazebo プラグインは、`<parameters>` で `/home/yuichiro/ws_moveit/install/new_arm_moveit_config/share/new_arm_moveit_config/config/ros2_controllers.yaml` を参照しています。[このワークスペースの設定](config/ros2_controllers.yaml) を Gazebo に読ませるには、同タグの値を `$(find new_arm_moveit_config)/config/ros2_controllers.yaml` に変更します。Xacro が起動時に読み込んだパッケージの配置先に展開します。
+[config/new_arm.urdf.xacro](config/new_arm.urdf.xacro) の Gazebo プラグインは、起動時に解決されたパッケージの [ros2_controllers.yaml](config/ros2_controllers.yaml) を読み込みます。
 
 ## PlotJuggler で関節角度を比較する
 
